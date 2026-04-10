@@ -15,7 +15,29 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "OG Checker — Preview your link on Twitter, LinkedIn & WhatsApp",
   description:
-    "See exactly how your URL will look when shared on social media. Get a score and fix suggestions for your Open Graph tags.",
+    "See exactly how your URL will look when shared on social media. Get a score and specific fix suggestions for your Open Graph tags. Free, no login required.",
+  keywords: [
+    "og tag checker",
+    "open graph preview",
+    "twitter card preview",
+    "og tag validator",
+    "social media preview",
+    "link preview checker",
+  ],
+  openGraph: {
+    title: "OG Checker — Preview your link on Twitter, LinkedIn & WhatsApp",
+    description:
+      "See exactly how your URL will look when shared on social media. Free, no login required.",
+    url: "https://ogchecker.vercel.app",
+    siteName: "OG Checker",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "OG Checker — Preview your link on Twitter, LinkedIn & WhatsApp",
+    description:
+      "See exactly how your URL will look when shared on social media. Free, no login required.",
+  },
 };
 
 export default function RootLayout({
