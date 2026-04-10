@@ -9,6 +9,7 @@ import {
   WhatsAppCard,
   FacebookCard,
 } from "@/components/cards";
+import RawTags from "@/components/RawTags";
 
 function normalizeUrl(input: string): string {
   const trimmed = input.trim();
@@ -276,6 +277,7 @@ export default function Home() {
                 />
               </div>
             </div>
+            <RawTags og={result.ogData} />
           </div>
         </div>
       )}
