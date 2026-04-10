@@ -3,6 +3,12 @@
 import { useState } from "react";
 import type { APIResult, PreviewResult } from "@/types/og";
 import ScoreCard from "@/components/ScoreCard";
+import {
+  TwitterCard,
+  LinkedInCard,
+  WhatsAppCard,
+  FacebookCard,
+} from "@/components/cards";
 
 function normalizeUrl(input: string): string {
   const trimmed = input.trim();
@@ -225,7 +231,7 @@ export default function Home() {
       {/* Results */}
       {result && !loading && (
         <div className="max-w-4xl mx-auto px-6 pb-16">
-          {/* domain + response time bar */}
+          {/* domain + response time */}
           <div className="flex items-center justify-between mb-4">
             <p className="text-sm font-medium text-gray-700">
               Results for{" "}
@@ -238,8 +244,39 @@ export default function Home() {
             </span>
           </div>
 
-          {/* Score card */}
-          <ScoreCard score={result.score} />
+          <div className="flex flex-col gap-6">
+            {/* Score */}
+            <ScoreCard score={result.score} />
+
+            {/* Platform previews */}
+            <div>
+              <h2 className="text-sm font-semibold text-gray-700 mb-4">
+                Platform previews
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mx-auto">
+                <TwitterCard
+                  og={result.ogData}
+                  domain={result.domain}
+                  resolvedImageUrl={result.resolvedImageUrl}
+                />
+                <LinkedInCard
+                  og={result.ogData}
+                  domain={result.domain}
+                  resolvedImageUrl={result.resolvedImageUrl}
+                />
+                <WhatsAppCard
+                  og={result.ogData}
+                  domain={result.domain}
+                  resolvedImageUrl={result.resolvedImageUrl}
+                />
+                <FacebookCard
+                  og={result.ogData}
+                  domain={result.domain}
+                  resolvedImageUrl={result.resolvedImageUrl}
+                />
+              </div>
+            </div>
+          </div>
         </div>
       )}
     </main>
