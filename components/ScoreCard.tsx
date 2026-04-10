@@ -49,7 +49,7 @@ export default function ScoreCard({ score }: Props) {
 
   return (
     <div className={`rounded-2xl border p-6 ${config.bg} ${config.border}`}>
-      {/* Top row — grade + score */}
+      {/* Top row - grade + score */}
       <div className="flex items-center justify-between mb-5">
         <div className="flex items-center gap-3">
           <div

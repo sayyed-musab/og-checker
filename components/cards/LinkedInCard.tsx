@@ -54,7 +54,7 @@ export default function LinkedInCard({ og, domain, resolvedImageUrl }: Props) {
           </div>
         )}
 
-        {/* Body — LinkedIn has a grey background */}
+        {/* Body - LinkedIn has a grey background */}
         <div className="px-4 py-3 bg-gray-50 border-t border-gray-200">
           <p className="text-sm font-semibold text-gray-900 leading-snug">
             {truncate(title, 119)}

@@ -26,7 +26,7 @@ export async function fetchHTML(url: string): Promise<FetchResult> {
       throw new Error(`HTTP ${response.status}: ${response.statusText}`);
     }
 
-    // only read first 500kb — we only need the <head>
+    // only read first 500kb - we only need the <head>
     const reader = response.body?.getReader();
     const chunks: Uint8Array[] = [];
     let totalSize = 0;

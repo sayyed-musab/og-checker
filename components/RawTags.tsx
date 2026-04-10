@@ -82,7 +82,7 @@ export default function RawTags({ og }: Props) {
 
   return (
     <div className="bg-white border border-gray-100 rounded-2xl overflow-hidden">
-      {/* Header — clickable to toggle */}
+      {/* Header - clickable to toggle */}
       <button
         onClick={() => setOpen((v) => !v)}
         className="w-full flex items-center justify-between px-6 py-4 hover:bg-gray-50 transition-colors text-left"
@@ -137,7 +137,7 @@ export default function RawTags({ og }: Props) {
                   {row.value}
                 </span>
 
-                {/* copy button — visible on hover */}
+                {/* copy button - visible on hover */}
                 <div className="opacity-0 group-hover:opacity-100 transition-opacity">
                   <CopyButton value={row.value} />
                 </div>

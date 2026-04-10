@@ -23,7 +23,7 @@ export function scoreOGData(og: OGData): ScoreResult {
     });
   };
 
-  // 1. og:title exists — 15 pts
+  // 1. og:title exists - 15 pts
   const title = og.title || og.htmlTitle;
   check(
     "title_exists",
@@ -33,11 +33,11 @@ export function scoreOGData(og: OGData): ScoreResult {
     15,
     "og:title is present",
     og.htmlTitle
-      ? `og:title is missing — falling back to <title> tag "${og.htmlTitle}"`
+      ? `og:title is missing - falling back to <title> tag "${og.htmlTitle}"`
       : "og:title is missing and no <title> tag found either",
   );
 
-  // 2. og:title length — 10 pts
+  // 2. og:title length - 10 pts
   if (title) {
     const len = title.length;
     const goodLength = len >= 40 && len <= 95;
@@ -47,10 +47,10 @@ export function scoreOGData(og: OGData): ScoreResult {
       goodLength,
       10,
       10,
-      `Title is ${len} chars — good length`,
+      `Title is ${len} chars - good length`,
       len < 40
-        ? `Title is too short (${len} chars) — aim for 40–95 chars`
-        : `Title is too long (${len} chars) — will be truncated after ~95 chars`,
+        ? `Title is too short (${len} chars) - aim for 40–95 chars`
+        : `Title is too long (${len} chars) - will be truncated after ~95 chars`,
     );
   } else {
     check(
@@ -64,7 +64,7 @@ export function scoreOGData(og: OGData): ScoreResult {
     );
   }
 
-  // 3. og:description exists — 15 pts
+  // 3. og:description exists - 15 pts
   const description = og.description || og.metaDescription;
   check(
     "description_exists",
@@ -74,11 +74,11 @@ export function scoreOGData(og: OGData): ScoreResult {
     15,
     "og:description is present",
     og.metaDescription
-      ? `og:description missing — falling back to meta description`
+      ? `og:description missing - falling back to meta description`
       : "og:description is missing and no meta description found",
   );
 
-  // 4. og:description length — 10 pts
+  // 4. og:description length - 10 pts
   if (description) {
     const len = description.length;
     const goodLength = len >= 60 && len <= 200;
@@ -88,10 +88,10 @@ export function scoreOGData(og: OGData): ScoreResult {
       goodLength,
       10,
       10,
-      `Description is ${len} chars — good length`,
+      `Description is ${len} chars - good length`,
       len < 60
-        ? `Description too short (${len} chars) — aim for 60–200 chars`
-        : `Description too long (${len} chars) — will be cut off after ~200 chars`,
+        ? `Description too short (${len} chars) - aim for 60–200 chars`
+        : `Description too long (${len} chars) - will be cut off after ~200 chars`,
     );
   } else {
     check(
@@ -105,7 +105,7 @@ export function scoreOGData(og: OGData): ScoreResult {
     );
   }
 
-  // 5. og:image exists — 20 pts
+  // 5. og:image exists - 20 pts
   check(
     "image_exists",
     "OG image",
@@ -113,10 +113,10 @@ export function scoreOGData(og: OGData): ScoreResult {
     20,
     20,
     "og:image is present",
-    "og:image is missing — platforms will show a blank grey card when shared",
+    "og:image is missing - platforms will show a blank grey card when shared",
   );
 
-  // 6. og:image aspect ratio — 10 pts
+  // 6. og:image aspect ratio - 10 pts
   if (og.image && og.imageWidth && og.imageHeight) {
     const w = parseInt(og.imageWidth);
     const h = parseInt(og.imageHeight);
@@ -128,8 +128,8 @@ export function scoreOGData(og: OGData): ScoreResult {
       goodRatio,
       10,
       10,
-      `Image ratio is ${ratio.toFixed(2)}:1 — looks good`,
-      `Image ratio is ${ratio.toFixed(2)}:1 — recommended is 1.91:1 (1200×630px)`,
+      `Image ratio is ${ratio.toFixed(2)}:1 - looks good`,
+      `Image ratio is ${ratio.toFixed(2)}:1 - recommended is 1.91:1 (1200×630px)`,
     );
   } else {
     check(
@@ -140,12 +140,12 @@ export function scoreOGData(og: OGData): ScoreResult {
       10,
       "",
       og.image
-        ? "og:image:width and og:image:height not specified — add them so platforms know the dimensions"
+        ? "og:image:width and og:image:height not specified - add them so platforms know the dimensions"
         : "No image to evaluate",
     );
   }
 
-  // 7. twitter:card exists — 10 pts
+  // 7. twitter:card exists - 10 pts
   check(
     "twitter_card",
     "Twitter card type",
@@ -153,10 +153,10 @@ export function scoreOGData(og: OGData): ScoreResult {
     10,
     10,
     `twitter:card is "${og.twitterCard}"`,
-    'twitter:card is missing — add <meta name="twitter:card" content="summary_large_image">',
+    'twitter:card is missing - add <meta name="twitter:card" content="summary_large_image">',
   );
 
-  // 8. og:url exists — 5 pts
+  // 8. og:url exists - 5 pts
   check(
     "og_url",
     "Canonical URL",
@@ -164,10 +164,10 @@ export function scoreOGData(og: OGData): ScoreResult {
     5,
     5,
     "og:url is set",
-    "og:url is missing — add it to tell platforms the canonical URL of this page",
+    "og:url is missing - add it to tell platforms the canonical URL of this page",
   );
 
-  // 9. og:site_name exists — 5 pts
+  // 9. og:site_name exists - 5 pts
   check(
     "site_name",
     "Site name",
@@ -175,7 +175,7 @@ export function scoreOGData(og: OGData): ScoreResult {
     5,
     5,
     `Site name is "${og.siteName}"`,
-    "og:site_name is missing — adds your brand name to the preview card",
+    "og:site_name is missing - adds your brand name to the preview card",
   );
 
   // calculate total

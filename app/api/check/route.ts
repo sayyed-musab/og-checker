@@ -4,7 +4,7 @@ import { parseOGData } from "@/lib/parser";
 import { scoreOGData } from "@/lib/scorer";
 import type { APIResult, PreviewResult } from "@/types/og";
 
-// simple in-memory rate limit — tracks IPs and request times
+// simple in-memory rate limit - tracks IPs and request times
 const rateLimitMap = new Map<string, number[]>();
 const RATE_LIMIT = 20; // max requests
 const RATE_WINDOW = 60_000; // per 60 seconds
@@ -57,7 +57,7 @@ export async function GET(req: NextRequest): Promise<NextResponse<APIResult>> {
     return NextResponse.json(
       {
         success: false,
-        error: "Too many requests — please wait a minute and try again.",
+        error: "Too many requests - please wait a minute and try again.",
         code: "RATE_LIMITED",
       },
       { status: 429 },
@@ -85,7 +85,7 @@ export async function GET(req: NextRequest): Promise<NextResponse<APIResult>> {
     return NextResponse.json(
       {
         success: false,
-        error: "Invalid URL — please enter a valid website address.",
+        error: "Invalid URL - please enter a valid website address.",
         code: "INVALID_URL",
       },
       { status: 400 },
@@ -116,7 +116,7 @@ export async function GET(req: NextRequest): Promise<NextResponse<APIResult>> {
       return NextResponse.json(
         {
           success: false,
-          error: "Request timed out — the website took too long to respond.",
+          error: "Request timed out - the website took too long to respond.",
           code: "TIMEOUT",
         },
         { status: 504 },
@@ -129,7 +129,7 @@ export async function GET(req: NextRequest): Promise<NextResponse<APIResult>> {
         success: false,
         error:
           err instanceof Error
-            ? `Could not fetch URL — ${err.message}`
+            ? `Could not fetch URL - ${err.message}`
             : "Something went wrong fetching that URL.",
         code: "FETCH_FAILED",
       },

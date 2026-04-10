@@ -55,7 +55,7 @@ export default function FacebookCard({ og, domain, resolvedImageUrl }: Props) {
           </div>
         )}
 
-        {/* Body — Facebook has a light grey bg with uppercase domain */}
+        {/* Body - Facebook has a light grey bg with uppercase domain */}
         <div className="px-3 py-2 bg-gray-50 border-t border-gray-200">
           <p className="text-xs text-gray-400 uppercase tracking-wide mb-0.5">
             {domain}
