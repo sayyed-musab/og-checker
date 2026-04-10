@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { APIResult, PreviewResult } from "@/types/og";
+import ScoreCard from "@/components/ScoreCard";
 
 function normalizeUrl(input: string): string {
   const trimmed = input.trim();
@@ -172,8 +173,8 @@ export default function Home() {
           </div>
           <button
             onClick={handleCheck}
-            disabled={loading || !url.trim()}
-            className="px-6 py-3 h-[46px] bg-black text-white text-sm font-medium rounded-xl hover:bg-gray-800 disabled:opacity-40 disabled:cursor-not-allowed transition-all self-start"
+            disabled={loading}
+            className="px-6 py-3 h-11.5 bg-black text-white text-sm font-medium rounded-xl hover:bg-gray-800 disabled:opacity-40 disabled:cursor-not-allowed transition-all self-start"
           >
             {loading ? "Checking..." : "Check"}
           </button>
@@ -221,24 +222,24 @@ export default function Home() {
           </div>
         </div>
       )}
-
-      {/* Temporary result dump — replaced next commit */}
+      {/* Results */}
       {result && !loading && (
-        <div className="max-w-4xl mx-auto px-6">
-          <div className="bg-white border border-gray-100 rounded-2xl p-6">
-            <p className="text-sm text-gray-500">
-              Got result for{" "}
-              <strong className="text-gray-900">{result.domain}</strong> —
-              score:{" "}
-              <strong className="text-gray-900">
-                {result.score.total}/{result.score.maxTotal}
-              </strong>{" "}
-              (Grade {result.score.grade})
+        <div className="max-w-4xl mx-auto px-6 pb-16">
+          {/* domain + response time bar */}
+          <div className="flex items-center justify-between mb-4">
+            <p className="text-sm font-medium text-gray-700">
+              Results for{" "}
+              <span className="text-gray-900 font-semibold">
+                {result.domain}
+              </span>
             </p>
-            <pre className="text-xs text-gray-400 mt-4 overflow-auto max-h-48">
-              {JSON.stringify(result.ogData, null, 2)}
-            </pre>
+            <span className="text-xs text-gray-400">
+              Fetched in {result.ogData.responseTime}ms
+            </span>
           </div>
+
+          {/* Score card */}
+          <ScoreCard score={result.score} />
         </div>
       )}
     </main>
